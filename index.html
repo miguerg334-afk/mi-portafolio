@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="favicon.png">
   <meta name="description" content="Desarrollo soluciones de software para convertir ideas y necesidades en productos útiles.">
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.26/dist/lenis.css">
-  <link rel="stylesheet" href="style.css?v=20261202-11">
+  <link rel="stylesheet" href="style.css?v=20261202-12">
 </head>
 <body>
 
@@ -185,49 +185,39 @@
           </a>
         </div>
 
-        <div class="project-showcase">
-          <a href="https://colegiosantagema.edu.ve/" target="_blank" rel="noopener noreferrer" class="project-media" data-preview="LIVE_PREVIEW / colegiosantagema.edu.ve" aria-label="Visitar el sitio web del Colegio Santa Gema">
-            <img src="img/colegio-santa-gema.webp" alt="Página principal del sitio web del Colegio Santa Gema" width="1901" height="1057" loading="lazy">
-          </a>
-
-          <div class="project-copy">
-            <span class="project-type">WEB INSTITUCIONAL</span>
-            <h3>COLEGIO SANTA GEMA</h3>
-            <p data-key="project_summary">Sitio institucional moderno para presentar su propuesta educativa, oferta académica y canales de contacto de forma clara y accesible.</p>
-            <a href="https://colegiosantagema.edu.ve/" target="_blank" rel="noopener noreferrer" class="project-link">
-              <span data-key="project_link">VISITAR SITIO</span>
-              <span aria-hidden="true">→</span>
-            </a>
+        <div class="project-carousel" aria-label="Carrusel de proyectos">
+          <div class="project-carousel-stage" tabindex="0" aria-label="Usa las flechas para cambiar de proyecto">
+            <div class="project-orbit" aria-hidden="true"></div>
+            <button class="project-carousel-card" type="button" data-title="COLEGIO SANTA GEMA" data-type="santa_type" data-summary="project_summary" data-url="https://colegiosantagema.edu.ve/" aria-label="Seleccionar Colegio Santa Gema">
+              <img src="img/colegio-santa-gema.webp" alt="" width="1901" height="1057" loading="lazy">
+              <span>COLEGIO SANTA GEMA</span>
+            </button>
+            <button class="project-carousel-card" type="button" data-title="LUIS CONNECTING YOU" data-type="luis_type" data-summary="luis_summary" data-url="https://luisconnectingyou.com/" aria-label="Seleccionar Luis Connecting You">
+              <img src="img/luis-connecting-you.png" alt="" width="660" height="535" loading="lazy">
+              <span>LUIS CONNECTING YOU</span>
+            </button>
+            <button class="project-carousel-card" type="button" data-title="APEX — NIGHT DRIVE" data-type="apex_type" data-summary="apex_summary" data-url="https://apex-night-drive.pages.dev/" aria-label="Seleccionar Apex Night Drive">
+              <img src="img/apex-night-drive.png" alt="" width="1280" height="720" loading="lazy">
+              <span>APEX — NIGHT DRIVE</span>
+            </button>
+            <button class="project-carousel-card" type="button" data-title="NUEVOS COMIENZOS COLLEGE" data-type="nuevos_type" data-summary="nuevos_summary" data-url="https://college.nuevoscomienzosco.com/" data-repo="https://github.com/miguerg334-afk/nuevos-comienzos" aria-label="Seleccionar Nuevos Comienzos College">
+              <img src="img/nuevos-comienzos-hero.webp" alt="" width="1897" height="1037" loading="lazy">
+              <span>NUEVOS COMIENZOS COLLEGE</span>
+            </button>
           </div>
-        </div>
-
-        <div class="project-showcase">
-          <a href="https://luisconnectingyou.com/" target="_blank" rel="noopener noreferrer" class="project-media" data-preview="LIVE_PREVIEW / luisconnectingyou.com" aria-label="Visitar LUIS CONNECTING YOU">
-            <img src="img/luis-connecting-you.png" alt="Vista de LUIS CONNECTING YOU" width="660" height="535" loading="lazy">
-          </a>
-          <div class="project-copy">
-            <span class="project-type" data-key="luis_type">MARCA PERSONAL & BIENES RAÍCES</span>
-            <h3>LUIS CONNECTING YOU</h3>
-            <p data-key="luis_summary">Sitio web de Luis Leonardo que reúne su marca personal, asesoría inmobiliaria en Punta Cana, entrevistas y artículos.</p>
-            <a href="https://luisconnectingyou.com/" target="_blank" rel="noopener noreferrer" class="project-link">
-              <span data-key="project_link">VISITAR SITIO</span>
-              <span aria-hidden="true">→</span>
-            </a>
+          <div class="project-carousel-controls">
+            <button class="carousel-arrow" type="button" data-direction="prev" aria-label="Proyecto anterior">←</button>
+            <span class="carousel-count" aria-live="polite">01 / 04</span>
+            <button class="carousel-arrow" type="button" data-direction="next" aria-label="Proyecto siguiente">→</button>
           </div>
-        </div>
-
-        <div class="project-showcase">
-          <a href="https://apex-night-drive.pages.dev/" target="_blank" rel="noopener noreferrer" class="project-media" data-preview="LIVE_PREVIEW / apex-night-drive.pages.dev" aria-label="Visitar APEX — NIGHT DRIVE">
-            <img src="img/apex-night-drive.png" alt="Vista de APEX — NIGHT DRIVE" width="1280" height="720" loading="lazy">
-          </a>
-          <div class="project-copy">
-            <span class="project-type" data-key="apex_type">VIDEOJUEGO 3D EN EL NAVEGADOR</span>
-            <h3>APEX — NIGHT DRIVE</h3>
-            <p data-key="apex_summary">Videojuego de conducción nocturna en 3D con persecuciones policiales, rutas de montaña y exploración de mundo abierto, directamente en el navegador.</p>
-            <a href="https://apex-night-drive.pages.dev/" target="_blank" rel="noopener noreferrer" class="project-link">
-              <span data-key="project_link">VISITAR SITIO</span>
-              <span aria-hidden="true">→</span>
-            </a>
+          <div class="project-carousel-detail" aria-live="polite">
+            <span class="project-type" id="carousel-type">WEB INSTITUCIONAL</span>
+            <h3 id="carousel-title">COLEGIO SANTA GEMA</h3>
+            <p id="carousel-summary">Sitio institucional moderno para presentar su propuesta educativa, oferta académica y canales de contacto de forma clara y accesible.</p>
+            <div class="carousel-links">
+              <a id="carousel-live-link" href="https://colegiosantagema.edu.ve/" target="_blank" rel="noopener noreferrer" class="project-link"><span data-key="project_link">VISITAR SITIO</span><span aria-hidden="true">↗</span></a>
+              <a id="carousel-repo-link" href="https://github.com/miguerg334-afk/nuevos-comienzos" target="_blank" rel="noopener noreferrer" class="project-link" hidden><span data-key="project_code">VER CÓDIGO</span><span aria-hidden="true">↗</span></a>
+            </div>
           </div>
         </div>
       </div>
@@ -291,6 +281,6 @@
   <script src="https://unpkg.com/lenis@1.3.26/dist/lenis.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="gradient-ascii.js?v=20261202-2"></script>
-  <script src="main.js?v=20261202-3"></script>
+  <script src="main.js?v=20261202-4"></script>
 </body>
 </html>

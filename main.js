@@ -139,12 +139,16 @@ const translations = {
     proj_tag: "// REPOSITORIOS_DESPLEGADOS",
     proj_title: "PROYECTOS DESTACADOS",
     proj_desc: "Sitios web y experiencias interactivas que combinan diseño y desarrollo.",
+    santa_type: "WEB INSTITUCIONAL",
     project_summary: "Sitio institucional moderno para presentar su propuesta educativa, oferta académica y canales de contacto de forma clara y accesible.",
     luis_type: "MARCA PERSONAL & BIENES RAÍCES",
     luis_summary: "Sitio web de Luis Leonardo que reúne su marca personal, asesoría inmobiliaria en Punta Cana, entrevistas y artículos.",
     apex_type: "VIDEOJUEGO 3D EN EL NAVEGADOR",
     apex_summary: "Videojuego de conducción nocturna en 3D con persecuciones policiales, rutas de montaña y exploración de mundo abierto, directamente en el navegador.",
+    nuevos_type: "PLATAFORMA EDUCATIVA",
+    nuevos_summary: "Plataforma educativa con portal institucional y panel docente para calificaciones, asistencia y seguimiento estudiantil.",
     project_link: "VISITAR SITIO",
+    project_code: "VER CÓDIGO",
     github_prompt: "Puedes ver más proyectos y explorar mi código en GitHub.",
     github_link: "VER MÁS EN GITHUB",
     contact_tag: "// TRANSMISSION_MODULE",
@@ -180,12 +184,16 @@ const translations = {
     proj_tag: "// DEPLOYED_REPOSITORIES",
     proj_title: "FEATURED PROJECTS",
     proj_desc: "Websites and interactive experiences that bring design and development together.",
+    santa_type: "INSTITUTIONAL WEBSITE",
     project_summary: "A modern institutional website that clearly presents the school's educational approach, academic offering, and contact channels.",
     luis_type: "PERSONAL BRAND & REAL ESTATE",
     luis_summary: "Luis Leonardo’s website brings together his personal brand, real estate services in Punta Cana, interviews, and articles.",
     apex_type: "3D BROWSER GAME",
     apex_summary: "A 3D night-driving game with police chases, mountain roads, and open-world exploration, playable directly in the browser.",
+    nuevos_type: "EDUCATION PLATFORM",
+    nuevos_summary: "An education platform with a public site and a teacher dashboard for grades, attendance, and student records.",
     project_link: "VISIT WEBSITE",
+    project_code: "VIEW CODE",
     github_prompt: "You can see more projects and explore my code on GitHub.",
     github_link: "SEE MORE ON GITHUB",
     contact_tag: "// TRANSMISSION_MODULE",
@@ -220,6 +228,7 @@ langToggleBtn.addEventListener('click', () => {
       element.textContent = translations[currentLang][key];
     }
   });
+  renderProjectCarousel();
 });
 
 // 8. Lógica del Menú Hamburguesa Responsivo
@@ -270,3 +279,75 @@ bentoCards.forEach(card => {
   });
   card.addEventListener('animationend', () => card.classList.remove('is-rippling'));
 });
+
+// Carrusel circular: anillo 3D, arrastre, controles y teclado.
+const carouselStage = document.querySelector('.project-carousel-stage');
+const carouselCards = [...document.querySelectorAll('.project-carousel-card')];
+const carouselCount = document.querySelector('.carousel-count');
+const carouselType = document.getElementById('carousel-type');
+const carouselTitle = document.getElementById('carousel-title');
+const carouselSummary = document.getElementById('carousel-summary');
+const carouselLiveLink = document.getElementById('carousel-live-link');
+const carouselRepoLink = document.getElementById('carousel-repo-link');
+let activeProject = 0;
+let dragStartX = null;
+let suppressCarouselClick = false;
+
+function renderProjectCarousel() {
+  if (!carouselCards.length) return;
+  const count = carouselCards.length;
+  const step = Math.min(carouselStage.clientWidth * 0.36, 350);
+  carouselCards.forEach((card, index) => {
+    let offset = (index - activeProject + count) % count;
+    if (offset > count / 2) offset -= count;
+    const distance = Math.abs(offset);
+    card.style.transform = `translate(-50%, -50%) translateX(${offset * step}px) translateZ(${-distance * 160}px) rotateY(${-offset * 36}deg) scale(${1 - distance * 0.12})`;
+    card.style.opacity = distance > 1 ? '0' : '1';
+    card.style.pointerEvents = distance > 1 ? 'none' : 'auto';
+    card.style.zIndex = String(count - distance);
+    card.classList.toggle('is-active', distance === 0);
+    card.tabIndex = distance === 0 ? 0 : -1;
+    card.setAttribute('aria-current', distance === 0 ? 'true' : 'false');
+  });
+  const project = carouselCards[activeProject].dataset;
+  carouselType.textContent = translations[currentLang][project.type];
+  carouselTitle.textContent = project.title;
+  carouselSummary.textContent = translations[currentLang][project.summary];
+  carouselLiveLink.href = project.url;
+  carouselRepoLink.hidden = !project.repo;
+  if (project.repo) carouselRepoLink.href = project.repo;
+  carouselCount.textContent = `${String(activeProject + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`;
+}
+
+function selectProject(index) {
+  activeProject = (index + carouselCards.length) % carouselCards.length;
+  renderProjectCarousel();
+}
+
+carouselCards.forEach((card, index) => card.addEventListener('click', () => {
+  if (!suppressCarouselClick) selectProject(index);
+}));
+document.querySelectorAll('.carousel-arrow').forEach(button => button.addEventListener('click', () => {
+  selectProject(activeProject + (button.dataset.direction === 'next' ? 1 : -1));
+}));
+carouselStage?.addEventListener('keydown', event => {
+  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+    event.preventDefault();
+    selectProject(activeProject + (event.key === 'ArrowRight' ? 1 : -1));
+  }
+});
+carouselStage?.addEventListener('pointerdown', event => {
+  dragStartX = event.clientX;
+});
+carouselStage?.addEventListener('pointerup', event => {
+  if (dragStartX === null) return;
+  const delta = event.clientX - dragStartX;
+  dragStartX = null;
+  if (Math.abs(delta) < 45) return;
+  suppressCarouselClick = true;
+  selectProject(activeProject + (delta < 0 ? 1 : -1));
+  setTimeout(() => { suppressCarouselClick = false; }, 0);
+});
+carouselStage?.addEventListener('pointercancel', () => { dragStartX = null; });
+window.addEventListener('resize', renderProjectCarousel);
+renderProjectCarousel();

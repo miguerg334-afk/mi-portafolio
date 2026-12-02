@@ -1898,3 +1898,136 @@ ul {
   .magic-bento .skill-module:hover { transform: none; }
   .magic-bento .skill-module.is-rippling::after { animation: none; }
 }
+
+/* Carrusel circular de proyectos: tarjetas sobre un anillo con profundidad. */
+.projects-content { width: min(1100px, 100%); }
+.project-carousel { margin-top: 2.5rem; }
+.project-carousel-stage {
+  position: relative;
+  height: 410px;
+  overflow: hidden;
+  perspective: 1100px;
+  perspective-origin: 50% 45%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.project-carousel-stage:active { cursor: grabbing; }
+.project-carousel-stage:focus-visible { outline: 2px solid #83cfff; outline-offset: 3px; }
+.project-orbit {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  width: min(870px, 92%);
+  height: 210px;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 50%;
+  box-shadow: 0 0 45px rgba(56, 189, 248, 0.08), inset 0 0 40px rgba(168, 85, 247, 0.05);
+}
+.project-orbit::before,
+.project-orbit::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #83cfff;
+  box-shadow: 0 0 15px #38bdf8;
+}
+.project-orbit::before { left: 0; }
+.project-orbit::after { right: 0; }
+.project-carousel-card {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  width: min(50vw, 500px);
+  height: 300px;
+  padding: 0.55rem;
+  overflow: hidden;
+  border: 1px solid rgba(125, 203, 255, 0.5);
+  border-radius: 16px;
+  background: #071325;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5), 0 0 32px rgba(56, 189, 248, 0.12);
+  color: #f8fafc;
+  text-align: left;
+  cursor: pointer;
+  backface-visibility: hidden;
+  transition: transform 0.65s cubic-bezier(.2,.75,.2,1), opacity 0.5s ease, filter 0.5s ease, box-shadow 0.3s ease;
+}
+.project-carousel-card.is-active {
+  border-color: #83cfff;
+  box-shadow: 0 26px 65px rgba(0, 0, 0, 0.58), 0 0 38px rgba(56, 189, 248, 0.25);
+}
+.project-carousel-card:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.project-carousel-card img {
+  width: 100%;
+  min-height: 0;
+  flex: 1 1 auto;
+  border-radius: 10px 10px 4px 4px;
+  object-fit: cover;
+  object-position: center;
+}
+.project-carousel-card span {
+  display: block;
+  flex: 0 0 auto;
+  padding: 0.7rem 0.45rem 0.35rem;
+  font: 700 0.82rem monospace;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.project-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: -0.2rem;
+}
+.carousel-arrow {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(131, 207, 255, 0.48);
+  border-radius: 50%;
+  background: rgba(10, 26, 49, 0.85);
+  color: #d8edff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.carousel-arrow:hover { background: #17436e; transform: scale(1.08); }
+.carousel-arrow:focus-visible { outline: 2px solid #83cfff; outline-offset: 3px; }
+.carousel-count { min-width: 65px; color: #83cfff; font: 0.82rem monospace; letter-spacing: 0.12em; text-align: center; }
+.project-carousel-detail {
+  width: min(720px, 100%);
+  min-height: 190px;
+  margin: 1.8rem auto 0;
+  text-align: center;
+}
+.project-carousel-detail h3 {
+  margin: 0.45rem 0 0.6rem;
+  color: #fff;
+  font-size: clamp(1.45rem, 3vw, 2.2rem);
+  letter-spacing: -0.02em;
+}
+.project-carousel-detail p { margin: 0 auto; color: #d2dce8; line-height: 1.5; }
+.carousel-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+.carousel-links .project-link { margin-top: 0.85rem; }
+.carousel-links .project-link[hidden] { display: none; }
+
+@media (max-width: 700px) {
+  .project-carousel-stage { height: 335px; }
+  .project-carousel-card { width: min(76vw, 420px); height: 240px; }
+  .project-orbit { height: 155px; }
+  .project-carousel-detail { min-height: 215px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-carousel-card { transition: none; }
+  .carousel-arrow { transition: none; }
+}
