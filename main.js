@@ -129,9 +129,13 @@ const translations = {
     skills_title: "HABILIDADES & ARQUITECTURA",
     skills_desc: "Capacidades técnicas organizadas por capas de desarrollo:",
     mod1_title: "INTERFACES & EXPERIENCIA 3D",
-    mod2_title: "LOGIC & BACKEND CORE",
+    mod1_desc: "Experiencias web expresivas, fluidas e interactivas.",
+    mod2_title: "LÓGICA & BACKEND",
+    mod2_desc: "Servicios y lógica para que cada producto funcione.",
     mod3_title: "AUTOMATIZACIÓN & BOTS IA",
+    mod3_desc: "Flujos que conectan canales, datos e inteligencia.",
     mod4_title: "DATOS & DESPLIEGUE",
+    mod4_desc: "Persistencia e infraestructura para llevar soluciones a producción.",
     proj_tag: "// REPOSITORIOS_DESPLEGADOS",
     proj_title: "PROYECTOS DESTACADOS",
     proj_desc: "Sitios web y experiencias interactivas que combinan diseño y desarrollo.",
@@ -166,9 +170,13 @@ const translations = {
     skills_title: "SKILLS & ARCHITECTURE",
     skills_desc: "Technical skills organized by development layers:",
     mod1_title: "INTERFACES & 3D EXPERIENCE",
-    mod2_title: "LOGIC & BACKEND CORE",
+    mod1_desc: "Expressive, fluid, and interactive web experiences.",
+    mod2_title: "LOGIC & BACKEND",
+    mod2_desc: "Services and logic that make each product work.",
     mod3_title: "AUTOMATION & AI BOTS",
+    mod3_desc: "Flows that connect channels, data, and intelligence.",
     mod4_title: "DATA & DEPLOYMENT",
+    mod4_desc: "Persistence and infrastructure to bring solutions to production.",
     proj_tag: "// DEPLOYED_REPOSITORIES",
     proj_title: "FEATURED PROJECTS",
     proj_desc: "Websites and interactive experiences that bring design and development together.",
@@ -243,3 +251,22 @@ if (logoLoopGroup) {
   repeatedLogos.setAttribute('aria-hidden', 'true');
   logoLoopTrack.appendChild(repeatedLogos);
 }
+
+// Luz y onda de las tarjetas Magic Bento, sin librerías adicionales.
+const bentoCards = document.querySelectorAll('.magic-bento .skill-module');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+bentoCards.forEach(card => {
+  card.addEventListener('pointermove', event => {
+    if (reduceMotion.matches || event.pointerType === 'touch') return;
+    const bounds = card.getBoundingClientRect();
+    card.style.setProperty('--mx', `${event.clientX - bounds.left}px`);
+    card.style.setProperty('--my', `${event.clientY - bounds.top}px`);
+  });
+  card.addEventListener('click', () => {
+    if (reduceMotion.matches) return;
+    card.classList.remove('is-rippling');
+    void card.offsetWidth;
+    card.classList.add('is-rippling');
+  });
+  card.addEventListener('animationend', () => card.classList.remove('is-rippling'));
+});
