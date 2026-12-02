@@ -2135,3 +2135,8 @@ ul {
   .section-4 .channel-card { transition: none; }
   .section-4 .channel-card:hover { transform: none; }
 }
+
+@media (max-width: 768px) {
+  html { scroll-padding-top: 78px; }
+  .panel { scroll-margin-top: 78px; }
+}

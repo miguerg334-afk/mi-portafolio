@@ -1,18 +1,28 @@
-// 1. Scroll suave con Lenis
-const lenis = new Lenis({
-  autoRaf: true,
-  anchors: {
-    offset: -70,
-    duration: 1.35,
-  },
-  duration: 1.35,
-  easing: (t) => 1 - Math.pow(1 - t, 4),
-  smoothWheel: true,
-  wheelMultiplier: 0.85,
-  syncTouch: true,
-  syncTouchLerp: 0.08,
-  touchInertiaMultiplier: 22,
-});
+// 1. Lenis solo en escritorio. En móvil funciona el scroll nativo.
+const desktopScrollMedia = window.matchMedia('(min-width: 769px)');
+const scrollMotionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
+let lenis = null;
+
+function syncDesktopScroll() {
+  const enableLenis = desktopScrollMedia.matches && !scrollMotionMedia.matches && typeof Lenis !== 'undefined';
+  if (enableLenis && !lenis) {
+    lenis = new Lenis({
+      autoRaf: true,
+      anchors: { offset: -70, duration: 1.35 },
+      duration: 1.35,
+      easing: (t) => 1 - Math.pow(1 - t, 4),
+      smoothWheel: true,
+      wheelMultiplier: 0.85,
+    });
+  } else if (!enableLenis && lenis) {
+    lenis.destroy();
+    lenis = null;
+  }
+}
+
+desktopScrollMedia.addEventListener('change', syncDesktopScroll);
+scrollMotionMedia.addEventListener('change', syncDesktopScroll);
+syncDesktopScroll();
 
 // 2. Escena, Cámara y Renderizador
 const canvas = document.querySelector("#webgl");
