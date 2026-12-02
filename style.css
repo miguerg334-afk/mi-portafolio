@@ -1543,6 +1543,75 @@ ul {
   height: 100%;
 }
 
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('fonts/InstrumentSerif-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('fonts/InstrumentSerif-Italic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.hero-statement span,
+.hero-statement em {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-shadow: 0 2px 15px rgba(3, 7, 18, 0.95);
+}
+
+.hero-statement span {
+  font-style: italic;
+  color: #f3f7ff;
+}
+
+.hero-statement em {
+  font-style: normal;
+}
+
+.navbar {
+  background: linear-gradient(120deg, rgba(18, 40, 70, 0.46), rgba(11, 26, 52, 0.3));
+  border: 1px solid rgba(189, 222, 249, 0.25);
+  border-radius: 18px;
+  backdrop-filter: blur(26px) saturate(170%);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  box-shadow: 0 20px 60px rgba(0, 5, 18, 0.26),
+              inset 0 1px 0 rgba(255, 255, 255, 0.16),
+              inset 0 -1px 0 rgba(56, 189, 248, 0.08);
+}
+
+.navbar nav {
+  background: rgba(255, 255, 255, 0.035);
+  border-color: rgba(207, 231, 255, 0.1);
+}
+
+.navbar .lang-btn {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(207, 231, 255, 0.18);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .navbar {
+    background: rgba(10, 23, 44, 0.94);
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar nav {
+    background: rgba(9, 22, 43, 0.94);
+    backdrop-filter: blur(26px) saturate(150%);
+    -webkit-backdrop-filter: blur(26px) saturate(150%);
+  }
+}
+
 @media (max-width: 900px) {
   .hero-portrait-stage {
     height: clamp(420px, 70vw, 600px);
@@ -1584,6 +1653,12 @@ ul {
   .hero-statement {
     align-items: flex-start;
     font-size: 0.82rem;
+  }
+
+  .hero-statement span,
+  .hero-statement em {
+    max-width: 46%;
+    font-size: clamp(1.05rem, 4.5vw, 1.35rem);
   }
 
   .hero-portrait-stage {
