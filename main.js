@@ -122,7 +122,7 @@ const translations = {
     hero_statement_start: "Ideas que toman forma.",
     hero_statement_end: "Software que funciona.",
     hero_subtitle: "SOFTWARE DEVELOPER & TECH ENTHUSIAST",
-    hero_desc: "Desarrollo sitios web, aplicaciones y automatizaciones a medida. Combino interfaces interactivas, backend e integraciones de IA para convertir tus ideas en soluciones funcionales.",
+    hero_desc: "Desarrollo soluciones de software que convierten ideas en productos útiles.",
     hero_projects: "VER PROYECTOS",
     hero_contact: "CONTACTAR",
     skills_tag: "// CORE_SYSTEMS_DIAGNOSTIC",
@@ -159,7 +159,7 @@ const translations = {
     hero_statement_start: "Ideas taking shape.",
     hero_statement_end: "Software that works.",
     hero_subtitle: "SOFTWARE DEVELOPER & TECH ENTHUSIAST",
-    hero_desc: "I build custom websites, applications, and automations. I combine interactive interfaces, backend development, and AI integrations to turn your ideas into working solutions.",
+    hero_desc: "I build software solutions that turn ideas into useful products.",
     hero_projects: "VIEW PROJECTS",
     hero_contact: "CONTACT ME",
     skills_tag: "// CORE_SYSTEMS_DIAGNOSTIC",
@@ -233,4 +233,13 @@ if (menuToggle && navMenu) {
       navMenu.classList.remove('is-active');
     });
   });
+}
+
+// Repetición continua del carrusel de tecnologías.
+const logoLoopTrack = document.querySelector('.logo-loop-track');
+const logoLoopGroup = logoLoopTrack?.querySelector('.logo-loop-group');
+if (logoLoopGroup) {
+  const repeatedLogos = logoLoopGroup.cloneNode(true);
+  repeatedLogos.setAttribute('aria-hidden', 'true');
+  logoLoopTrack.appendChild(repeatedLogos);
 }
