@@ -1518,6 +1518,31 @@ ul {
   padding-top: 0.5rem;
 }
 
+/* Adaptación de Gradient ASCII para el fondo del hero */
+.section-1 .hero-content {
+  z-index: 1;
+}
+
+.hero-ascii {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.6;
+  background: radial-gradient(ellipse at 50% 65%, rgba(24, 84, 166, 0.12), transparent 65%);
+}
+
+.hero-ascii .gradient-ascii-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 @media (max-width: 900px) {
   .hero-portrait-stage {
     height: clamp(420px, 70vw, 600px);
@@ -1534,6 +1559,10 @@ ul {
 }
 
 @media (max-width: 600px) {
+  .hero-ascii {
+    opacity: 0.42;
+  }
+
   .navbar .logo {
     width: 46px;
   }
