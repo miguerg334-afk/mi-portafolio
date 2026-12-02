@@ -148,7 +148,6 @@ const translations = {
     nuevos_type: "PLATAFORMA EDUCATIVA",
     nuevos_summary: "Plataforma educativa con portal institucional y panel docente para calificaciones, asistencia y seguimiento estudiantil.",
     project_link: "VISITAR SITIO",
-    project_code: "VER CÓDIGO",
     github_prompt: "Puedes ver más proyectos y explorar mi código en GitHub.",
     github_link: "VER MÁS EN GITHUB",
     contact_tag: "// TRANSMISSION_MODULE",
@@ -193,7 +192,6 @@ const translations = {
     nuevos_type: "EDUCATION PLATFORM",
     nuevos_summary: "An education platform with a public site and a teacher dashboard for grades, attendance, and student records.",
     project_link: "VISIT WEBSITE",
-    project_code: "VIEW CODE",
     github_prompt: "You can see more projects and explore my code on GitHub.",
     github_link: "SEE MORE ON GITHUB",
     contact_tag: "// TRANSMISSION_MODULE",
@@ -288,7 +286,6 @@ const carouselType = document.getElementById('carousel-type');
 const carouselTitle = document.getElementById('carousel-title');
 const carouselSummary = document.getElementById('carousel-summary');
 const carouselLiveLink = document.getElementById('carousel-live-link');
-const carouselRepoLink = document.getElementById('carousel-repo-link');
 let activeProject = 0;
 let dragStartX = null;
 let suppressCarouselClick = false;
@@ -314,8 +311,6 @@ function renderProjectCarousel() {
   carouselTitle.textContent = project.title;
   carouselSummary.textContent = translations[currentLang][project.summary];
   carouselLiveLink.href = project.url;
-  carouselRepoLink.hidden = !project.repo;
-  if (project.repo) carouselRepoLink.href = project.repo;
   carouselCount.textContent = `${String(activeProject + 1).padStart(2, '0')} / ${String(count).padStart(2, '0')}`;
 }
 

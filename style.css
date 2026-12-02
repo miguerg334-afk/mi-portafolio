@@ -2018,7 +2018,6 @@ ul {
 .project-carousel-detail p { margin: 0 auto; color: #d2dce8; line-height: 1.5; }
 .carousel-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
 .carousel-links .project-link { margin-top: 0.85rem; }
-.carousel-links .project-link[hidden] { display: none; }
 
 @media (max-width: 700px) {
   .project-carousel-stage { height: 335px; }
