@@ -1379,60 +1379,57 @@ ul {
 .hero-statement {
   position: relative;
   z-index: 3;
-  margin: 0 auto;
-  max-width: 900px;
-  color: #f8fafc;
-  font-size: clamp(2.25rem, 5vw, 4.8rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin: 0;
+  max-width: none;
+  color: #e2e8f0;
+  font-size: clamp(0.9rem, 1.4vw, 1.15rem);
   font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.045em;
-  text-align: center;
-  text-shadow: 0 4px 35px rgba(3, 7, 18, 0.8);
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  text-align: left;
+  text-shadow: 0 2px 14px rgba(3, 7, 18, 0.8);
 }
 
 .hero-statement span,
 .hero-statement em {
   display: block;
+  max-width: 15rem;
 }
 
 .hero-statement em {
   color: #83cfff;
   font-family: Georgia, 'Times New Roman', serif;
   font-weight: 400;
+  text-align: right;
 }
 
 .hero-portrait-stage {
   position: relative;
-  height: clamp(380px, 42vw, 520px);
+  height: clamp(480px, 54vw, 680px);
   margin-top: 0.5rem;
   overflow: hidden;
   isolation: isolate;
 }
 
-.hero-portrait-stage::after {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  inset: 55% 0 0;
-  pointer-events: none;
-  background: linear-gradient(180deg, transparent, rgba(3, 7, 18, 0.86));
-}
-
 .hero-portrait-stage h1 {
   position: absolute;
-  z-index: 2;
-  bottom: 0.08em;
+  z-index: 0;
+  top: 49%;
   left: 50%;
   width: 100%;
   margin: 0;
-  transform: translateX(-50%);
-  color: #f8fafc;
-  font-size: clamp(6rem, 17vw, 13rem);
+  transform: translate(-50%, -50%);
+  color: rgba(90, 199, 255, 0.7);
+  font-size: clamp(9rem, 27vw, 24rem);
   font-weight: 900;
   line-height: 0.8;
   letter-spacing: -0.09em;
   text-align: center;
-  text-shadow: 0 4px 28px rgba(3, 7, 18, 0.9);
+  text-shadow: 0 0 50px rgba(56, 189, 248, 0.25);
   white-space: nowrap;
 }
 
@@ -1442,7 +1439,7 @@ ul {
   bottom: -1px;
   left: 50%;
   display: block;
-  width: min(58%, 640px);
+  width: min(76%, 850px);
   height: 100%;
   transform: translateX(-50%);
   overflow: hidden;
@@ -1497,11 +1494,11 @@ ul {
 
 @media (max-width: 900px) {
   .hero-portrait-stage {
-    height: clamp(350px, 55vw, 470px);
+    height: clamp(420px, 70vw, 600px);
   }
 
   .section-1 .portrait-wrap {
-    width: min(75%, 560px);
+    width: min(92%, 730px);
   }
 
   .hero-bottom {
@@ -1521,16 +1518,17 @@ ul {
   }
 
   .hero-statement {
-    font-size: clamp(2rem, 9vw, 3.2rem);
+    align-items: flex-start;
+    font-size: 0.82rem;
   }
 
   .hero-portrait-stage {
-    height: clamp(300px, 83vw, 420px);
+    height: clamp(390px, 98vw, 540px);
     margin-top: 0.75rem;
   }
 
   .hero-portrait-stage h1 {
-    font-size: 19vw;
+    font-size: 31vw;
   }
 
   .section-1 .portrait-wrap {
