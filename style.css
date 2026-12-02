@@ -1408,21 +1408,30 @@ ul {
   isolation: isolate;
 }
 
+.hero-portrait-stage::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 55% 0 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(3, 7, 18, 0.86));
+}
+
 .hero-portrait-stage h1 {
   position: absolute;
-  z-index: 0;
-  top: 50%;
+  z-index: 2;
+  bottom: 0.08em;
   left: 50%;
   width: 100%;
   margin: 0;
-  transform: translate(-50%, -50%);
-  color: rgba(56, 189, 248, 0.3);
-  font-size: clamp(8rem, 29vw, 25rem);
+  transform: translateX(-50%);
+  color: #f8fafc;
+  font-size: clamp(6rem, 17vw, 13rem);
   font-weight: 900;
   line-height: 0.8;
   letter-spacing: -0.09em;
   text-align: center;
-  text-shadow: 0 0 60px rgba(56, 189, 248, 0.16);
+  text-shadow: 0 4px 28px rgba(3, 7, 18, 0.9);
   white-space: nowrap;
 }
 
@@ -1520,7 +1529,7 @@ ul {
   }
 
   .hero-portrait-stage h1 {
-    font-size: 31vw;
+    font-size: 19vw;
   }
 
   .section-1 .portrait-wrap {
