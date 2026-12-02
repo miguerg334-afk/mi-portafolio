@@ -430,8 +430,8 @@ function mountGradientASCII(container) {
     shape: SHAPES.horizon,
     characters: DEFAULT_CHARACTERS,
     cellSize: 22,
-    density: 0.58,
-    glyphOpacity: 0.58,
+    density: 0.5,
+    glyphOpacity: 0.5,
     glow: 0.1,
     depthOfField: 0,
     flicker: 0.08,
@@ -439,7 +439,7 @@ function mountGradientASCII(container) {
     scale: 1.1,
     flow: 0.35,
     speed: 0.35,
-    gradientOpacity: 0.5,
+    gradientOpacity: 0.45,
     grain: 0.04,
     variation: 0,
     mouseInteraction: true,
@@ -448,7 +448,7 @@ function mountGradientASCII(container) {
     intro: true,
     lightMode: false,
     fontFamily: DEFAULT_FONT,
-    dpr: window.innerWidth < 700 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5)
+    dpr: 1
   };
     const gl = canvas?.getContext('webgl2', {
       alpha: true,

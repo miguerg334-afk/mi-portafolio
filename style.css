@@ -1531,7 +1531,7 @@ ul {
   height: 100%;
   overflow: hidden;
   pointer-events: none;
-  opacity: 0.6;
+  opacity: 0.48;
   background: radial-gradient(ellipse at 50% 65%, rgba(24, 84, 166, 0.12), transparent 65%);
 }
 
@@ -1560,7 +1560,7 @@ ul {
 
 @media (max-width: 600px) {
   .hero-ascii {
-    opacity: 0.42;
+    opacity: 0.38;
   }
 
   .navbar .logo {
