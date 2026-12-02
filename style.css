@@ -1362,6 +1362,7 @@ ul {
   position: relative;
   height: auto;
   min-height: 100vh;
+  align-items: flex-start;
   padding: 6.5rem clamp(1rem, 5vw, 5rem) 3rem;
   background: linear-gradient(180deg, rgba(3, 7, 18, 0.93), rgba(3, 7, 18, 0.65) 55%, rgba(3, 7, 18, 0.9));
 }
