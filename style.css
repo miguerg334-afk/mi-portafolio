@@ -1436,8 +1436,6 @@ ul {
   height: 100%;
   transform: translateX(-50%);
   overflow: hidden;
-  -webkit-mask-image: radial-gradient(ellipse 68% 75% at 50% 46%, #000 52%, transparent 100%);
-  mask-image: radial-gradient(ellipse 68% 75% at 50% 46%, #000 52%, transparent 100%);
 }
 
 .section-1 .profile-img {
@@ -1446,8 +1444,8 @@ ul {
   height: 100%;
   border: 0;
   border-radius: 0;
-  object-fit: cover;
-  object-position: 50% 34%;
+  object-fit: contain;
+  object-position: 50% 100%;
   box-shadow: none;
   transform: none;
 }
