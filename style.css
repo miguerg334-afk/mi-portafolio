@@ -1492,6 +1492,32 @@ ul {
   margin-top: 0;
 }
 
+.navbar .logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 58px;
+  height: 48px;
+  padding: 0;
+  text-decoration: none;
+}
+
+.navbar .logo::after {
+  display: none;
+}
+
+.navbar .logo img {
+  display: block;
+  width: 58px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.section-1 .hero-statement {
+  padding-top: 0.5rem;
+}
+
 @media (max-width: 900px) {
   .hero-portrait-stage {
     height: clamp(420px, 70vw, 600px);
@@ -1508,6 +1534,15 @@ ul {
 }
 
 @media (max-width: 600px) {
+  .navbar .logo {
+    width: 46px;
+  }
+
+  .navbar .logo img {
+    width: 46px;
+    height: 34px;
+  }
+
   .section-1 {
     padding-top: 6rem;
     padding-bottom: 2.5rem;
