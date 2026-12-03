@@ -1454,6 +1454,7 @@ ul {
   object-fit: contain;
   object-position: 50% 100%;
   box-shadow: none;
+  filter: drop-shadow(0 0 28px rgba(36, 118, 255, 0.26));
   transform: none;
 }
 
