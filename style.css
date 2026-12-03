@@ -376,6 +376,11 @@ ul {
 }
 
 .hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  box-sizing: border-box;
   padding: 0.75rem 1.1rem;
   border: 1px solid rgba(56, 189, 248, 0.6);
   color: #e2e8f0;
@@ -383,6 +388,7 @@ ul {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
+  line-height: 1;
   text-decoration: none;
   transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -405,12 +411,14 @@ ul {
 }
 
 .hero-btn-cv {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   gap: 0.45rem;
   padding-inline: 0.8rem;
   white-space: nowrap;
+}
+
+.hero-btn-cv svg {
+  display: block;
+  flex: none;
 }
 
 .hero-stack {
