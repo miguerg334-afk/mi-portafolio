@@ -404,6 +404,15 @@ ul {
   border-color: rgba(148, 163, 184, 0.4);
 }
 
+.hero-btn-cv {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding-inline: 0.8rem;
+  white-space: nowrap;
+}
+
 .hero-stack {
   display: flex;
   flex-wrap: wrap;
