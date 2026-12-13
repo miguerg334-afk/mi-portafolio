@@ -2158,3 +2158,54 @@ ul {
   html { scroll-padding-top: 78px; }
   .panel { scroll-margin-top: 78px; }
 }
+
+/* Fit the portrait and the hero actions below the floating header. */
+.section-1 {
+  --hero-top: 5.5rem;
+  --hero-bottom: 1rem;
+  padding-block: var(--hero-top) var(--hero-bottom);
+}
+
+.section-1 .hero-content {
+  display: grid;
+  grid-template-rows: auto minmax(8rem, 1fr) auto auto;
+  min-height: min(44rem, calc(100vh - var(--hero-top) - var(--hero-bottom)));
+  min-height: min(44rem, calc(100svh - var(--hero-top) - var(--hero-bottom)));
+}
+
+.hero-portrait-stage {
+  height: auto;
+  container-type: size;
+}
+
+.hero-portrait-stage h1 {
+  font-size: min(27vw, 24rem, 80cqh);
+}
+
+.hero-bottom {
+  padding-top: 0.875rem;
+}
+
+.section-1 .logo-loop {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 600px) {
+  .hero-portrait-stage h1 {
+    font-size: min(31vw, 80cqh);
+  }
+
+  .hero-bottom {
+    gap: 0.75rem;
+  }
+
+  .hero-bottom .hero-actions {
+    gap: 0.45rem;
+  }
+
+  .hero-bottom .hero-btn {
+    min-height: 44px;
+    padding: 0.6rem 0.65rem;
+    letter-spacing: 0.04em;
+  }
+}
